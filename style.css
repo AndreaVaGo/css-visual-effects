@@ -1,0 +1,54 @@
+/* BODY */
+body {
+  font-family: sans-serif;
+  background: #0f0e17;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CARD */
+.card {
+  /*background:;  TODO: gradiente */
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  width: 280px;
+  /* TODO: box-shadow */
+
+  /* TODO: transition */
+  
+}
+
+.card:hover {
+  /* TODO: transform */
+
+}
+
+/* NOMBRE */
+.card h2 {
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+/* TEXTO */
+.card p {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 1.5rem;
+}
+
+/* BOTÓN */
+.card button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+/* TODO: transition */
+
+}
+
+.card button:hover {
+  /* TODO: hover del botón */
+}
