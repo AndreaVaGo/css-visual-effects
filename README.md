@@ -36,10 +36,10 @@ No necesitas instalar nada. Solo:
 
 ## 📁 Estructura del proyecto
 
-
 /
 ├── index.html    → Estructura de la tarjeta
 ├── style.css     → Todos los efectos visuales
+├── slides.html   → Diapositivas de la presentación
 └── README.md     → Este archivo
 
 

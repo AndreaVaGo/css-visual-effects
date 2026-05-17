@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Effects – Diapositivas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0e17;
+      --surface: #1a1830;
+      --surface2: #221f3a;
+      --accent: #7f77dd;
+      --accent2: #97c459;
+      --text: #fffffe;
+      --muted: #a7a9be;
+      --radius: 14px;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      gap: 1.5rem;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(127,119,221,0.15);
+    }
+    .slide.active { display: grid; grid-template-columns: 1fr 1fr; min-height: 360px; }
+
+    .slide-left {
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+      border-right: 1px solid rgba(127,119,221,0.1);
+    }
+
+    .slide-right {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: var(--surface2);
+    }
+
+    .slide-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(127,119,221,0.6);
+      letter-spacing: 2px;
+    }
+
+    .slide-title {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .code-block {
+      background: #0d0c1a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #CECBF6;
+      line-height: 1.9;
+      border: 1px solid rgba(127,119,221,0.2);
+      width: 100%;
+    }
+    .cp { color: #85B7EB; }
+    .cv { color: #97c459; }
+    .cm { color: rgba(127,119,221,0.5); }
+
+    .demo-label {
+      font-size: 11px;
+      color: rgba(167,169,190,0.6);
+      font-family: var(--mono);
+      letter-spacing: 1px;
+    }
+
+    /* ── GRADIENTE ── */
+    .demo-gradient {
+      width: 200px;
+      height: 90px;
+      border-radius: 10px;
+      background: linear-gradient(to right, #7f77dd, #97c459);
+    }
+
+    /* ── SOMBRA ── */
+    .shadow-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .shadow-box {
+      width: 140px;
+      height: 48px;
+      background: var(--surface);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      border: 1px solid rgba(127,119,221,0.15);
+    }
+    .sh1 { box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    .sh2 { box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+    .sh3 { box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+
+    /* ── HOVER ── */
+    .demo-btn-hover {
+      padding: 13px 32px;
+      border-radius: 10px;
+      background: #534AB7;
+      color: #fff;
+      border: none;
+      font-size: 14px;
+      font-family: var(--sans);
+      cursor: pointer;
+    }
+    .demo-btn-hover:hover { background: #7f77dd; }
+
+    /* ── TRANSITION ── */
+    .demo-btn-trans {
+      padding: 13px 32px;
+      border-radius: 10px;
+      background: #534AB7;
+      color: #fff;
+      border: none;
+      font-size: 14px;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: background 0.4s ease, transform 0.4s ease;
+    }
+    .demo-btn-trans:hover {
+      background: #97c459;
+      transform: translateY(-6px) scale(1.05);
+    }
+
+    /* ── TRANSFORM ── */
+    .demo-card-tf {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(135deg, #534AB7, #7f77dd);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-family: var(--mono);
+      color: #CECBF6;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+    .demo-card-tf:hover {
+      transform: translateY(-12px) scale(1.08) rotate(2deg);
+    }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .nbtn {
+      padding: 8px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(127,119,221,0.3);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nbtn:hover { border-color: var(--accent); color: var(--text); }
+    .nbtn:disabled { opacity: 0.2; cursor: default; }
+
+    .dots { display: flex; gap: 7px; align-items: center; }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(127,119,221,0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dot.on { width: 20px; border-radius: 4px; background: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck">
+
+    <!-- 1. Gradiente -->
+    <div class="slide active" id="sl0">
+      <div class="slide-left">
+        <div class="slide-num">01 / 05 · GRADIENT</div>
+        <div class="slide-title">Gradient</div>
+        <div class="slide-desc">Transición suave entre dos o más colores. No es una propiedad propia — es un valor que le das a <code>background</code>. El navegador genera la imagen automáticamente.</div>
+        <div class="code-block">
+          <span class="cm">/* linear: de izquierda a derecha */</span><br>
+          <span class="cp">background</span>: linear-gradient(<br>
+          &nbsp;&nbsp;to right,<br>
+          &nbsp;&nbsp;<span class="cv">#7f77dd</span>,<br>
+          &nbsp;&nbsp;<span class="cv">#97c459</span><br>
+          );
+        </div>
+      </div>
+      <div class="slide-right">
+        <div class="demo-gradient"></div>
+        <div class="demo-label">linear-gradient(to right, ...)</div>
+      </div>
+    </div>
+
+    <!-- 2. Sombra -->
+    <div class="slide" id="sl1">
+      <div class="slide-left">
+        <div class="slide-num">02 / 05 · SOMBRA</div>
+        <div class="slide-title">Box Shadow</div>
+        <div class="slide-desc">Añade profundidad a un elemento. Los valores son: desplazamiento X, desplazamiento Y, desenfoque y color. A más valores, más pronunciada la sombra.</div>
+        <div class="code-block">
+          <span class="cm">/* X &nbsp;Y &nbsp;&nbsp;blur &nbsp;color */</span><br>
+          <span class="cp">box-shadow</span>: <span class="cv">0 2px 8px gray</span>;<br>
+          <span class="cp">box-shadow</span>: <span class="cv">0 5px 15px gray</span>;<br>
+          <span class="cp">box-shadow</span>: <span class="cv">0 10px 30px gray</span>;
+        </div>
+      </div>
+      <div class="slide-right">
+        <div class="shadow-stack">
+          <div class="shadow-box sh1">poca sombra</div>
+          <div class="shadow-box sh2">media sombra</div>
+          <div class="shadow-box sh3">mucha sombra</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Hover -->
+    <div class="slide" id="sl2">
+      <div class="slide-left">
+        <div class="slide-num">03 / 05 · HOVER</div>
+        <div class="slide-title">:hover</div>
+        <div class="slide-desc">Estado que se activa cuando el ratón pasa por encima del elemento. Se escribe con la pseudo-clase <code>:hover</code>. Sin transition, el cambio es instantáneo.</div>
+        <div class="code-block">
+          <span class="cp">.boton</span> {<br>
+          &nbsp;&nbsp;<span class="cp">background</span>: <span class="cv">#534AB7</span>;<br>
+          }<br>
+          <br>
+          <span class="cp">.boton:hover</span> {<br>
+          &nbsp;&nbsp;<span class="cp">background</span>: <span class="cv">#7f77dd</span>;<br>
+          }
+        </div>
+      </div>
+      <div class="slide-right">
+        <div class="demo-label">Pasa el ratón por encima</div>
+        <button class="demo-btn-hover">hover aquí</button>
+        <div class="demo-label" style="margin-top:4px;">cambio instantáneo</div>
+      </div>
+    </div>
+
+    <!-- 4. Transition -->
+    <div class="slide" id="sl3">
+      <div class="slide-left">
+        <div class="slide-num">04 / 05 · TRANSITION</div>
+        <div class="slide-title">Transition</div>
+        <div class="slide-desc">Hace que el cambio de hover sea suave en lugar de brusco. Se escribe en el estado normal del elemento, no en el <code>:hover</code>.</div>
+        <div class="code-block">
+          <span class="cp">.boton</span> {<br>
+          &nbsp;&nbsp;<span class="cp">background</span>: <span class="cv">#534AB7</span>;<br>
+          &nbsp;&nbsp;<span class="cp">transition</span>: <span class="cv">background 0.4s ease,</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cv">transform 0.4s ease</span>;<br>
+          }<br>
+          <span class="cp">.boton:hover</span> {<br>
+          &nbsp;&nbsp;<span class="cp">background</span>: <span class="cv">#97c459</span>;<br>
+          &nbsp;&nbsp;<span class="cp">transform</span>: <span class="cv">translateY(-6px) scale(1.05)</span>;<br>
+          }
+        </div>
+      </div>
+      <div class="slide-right">
+        <div class="demo-label">Pasa el ratón por encima</div>
+        <button class="demo-btn-trans">hover aquí</button>
+        <div class="demo-label" style="margin-top:4px;">cambio suave</div>
+      </div>
+    </div>
+
+    <!-- 5. Transform -->
+    <div class="slide" id="sl4">
+      <div class="slide-left">
+        <div class="slide-num">05 / 05 · TRANSFORM</div>
+        <div class="slide-title">Transform</div>
+        <div class="slide-desc">Mueve, escala o rota un elemento sin afectar al resto de la página. No provoca reflow. Combinado con <code>transition</code> crea efectos muy fluidos.</div>
+        <div class="code-block">
+          <span class="cp">.card</span> {<br>
+          &nbsp;&nbsp;<span class="cp">transition</span>: <span class="cv">transform 0.35s ease</span>;<br>
+          }<br>
+          <br>
+          <span class="cp">.card:hover</span> {<br>
+          &nbsp;&nbsp;<span class="cp">transform</span>: <span class="cv">translateY(-12px)</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cv">scale(1.08)</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cv">rotate(2deg)</span>;<br>
+          }
+        </div>
+      </div>
+      <div class="slide-right">
+        <div class="demo-label">Pasa el ratón por encima</div>
+        <div class="demo-card-tf">hover</div>
+        <div class="demo-label" style="margin-top:4px;">sube · escala · rota</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navegación -->
+  <div class="nav">
+    <button class="nbtn" id="pb" onclick="go(-1)" disabled>← Anterior</button>
+    <div class="dots" id="dd"></div>
+    <button class="nbtn" id="nb" onclick="go(1)">Siguiente →</button>
+  </div>
+
+  <script>
+    let cur = 0, tot = 5;
+    const dd = document.getElementById('dd');
+    for (let i = 0; i < tot; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' on' : '');
+      d.onclick = () => goTo(i);
+      dd.appendChild(d);
+    }
+    function go(dir) { goTo(cur + dir); }
+    function goTo(n) {
+      if (n < 0 || n >= tot) return;
+      document.getElementById('sl' + cur).classList.remove('active');
+      dd.children[cur].classList.remove('on');
+      cur = n;
+      document.getElementById('sl' + cur).classList.add('active');
+      dd.children[cur].classList.add('on');
+      document.getElementById('pb').disabled = cur === 0;
+      document.getElementById('nb').disabled = cur === tot - 1;
+    }
+  </script>
+
+</body>
+</html>
